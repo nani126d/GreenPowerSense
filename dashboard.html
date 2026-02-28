@@ -1,126 +1,129 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Dashboard - GreenPowerSense</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>Dashboard - GreenPowerSense</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            padding: 25px;
+        }
+
+        h1 {
+            color: #00ff99;
+        }
+
+        nav {
+            margin-top: 15px;
+        }
+
+        nav a {
+            color: #00ff99;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 15px;
+            width: 350px;
+            text-align: center;
+        }
+
+        .result {
+            margin-top: 15px;
+            color: #00ff99;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            opacity: 0.6;
+        }
+    </style>
 </head>
 
 <body onload="loadDashboard()">
 
-<header>
-    <h1>🌿 GreenPowerSense Dashboard</h1>
+    <header>
+        <h1>🌿 GreenPowerSense Dashboard</h1>
 
-    <nav>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="bill.html">Insert Bill</a>
-        <a href="devices.html">Devices</a>
-        <a href="solar.html">Solar</a>
-        <a href="history.html">History</a>
-        <a href="index.html">Logout</a>
-    </nav>
-</header>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="bill.html">Insert Bill</a>
+            <a href="devices.html">Devices</a>
+            <a href="solar.html">Solar</a>
+            <a href="history.html">History</a>
+            <a href="index.html">Logout</a>
+        </nav>
+    </header>
 
-<div class="container">
-    <div class="card">
-        <h3>Welcome, <span id="username"></span> 👋</h3>
-        <div class="result" id="summary"></div>
+    <div class="container">
+        <div class="card">
+            <h3>Welcome, <span id="username"></span> 👋</h3>
+            <div class="result" id="summary"></div>
+        </div>
     </div>
-</div>
 
-<footer>
-© 2026 GreenPowerSense Pro
-</footer>
+    <footer>
+        © 2026 GreenPowerSense Pro
+    </footer>
 
-<script src="js/script.js"></script>
+    <script>
+        function loadDashboard() {
+
+            const user = localStorage.getItem("currentUser");
+
+            if (!user) {
+                window.location.href = "index.html";
+                return;
+            }
+
+            document.getElementById("username").innerText = user;
+
+            const units = parseFloat(localStorage.getItem("latestUnits")) || 0;
+
+            const carbon = (units * 0.82).toFixed(2);
+            const score = Math.max(0, 100 - (units / 5)).toFixed(0);
+
+            document.getElementById("summary").innerHTML = `
+                ⚡ Units Consumed: ${units} kWh <br>
+                🌍 Carbon Emission: ${carbon} kg <br>
+                🏆 Energy Score: ${score}/100
+            `;
+        }
+    </script>
 
 </body>
 </html>
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  font-family:Poppins;
-}
-
-body{
-  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
-  color:white;
-  min-height:100vh;
-}
-
-header{
-  text-align:center;
-  padding:25px;
-}
-
-h1{
-  color:#00ff99;
-}
-
-nav{
-  margin-top:15px;
-}
-
-nav a{
-  color:#00ff99;
-  text-decoration:none;
-  margin:0 15px;
-  font-weight:bold;
-}
-
-nav a:hover{
-  text-decoration:underline;
-}
-
-.container{
-  display:flex;
-  justify-content:center;
-  padding:30px;
-}
-
-.card{
-  background:rgba(255,255,255,0.08);
-  backdrop-filter:blur(10px);
-  padding:25px;
-  border-radius:15px;
-  width:350px;
-  text-align:center;
-}
-
-.result{
-  margin-top:15px;
-  color:#00ff99;
-}
-
-footer{
-  text-align:center;
-  padding:20px;
-  opacity:0.6;
-}
-function loadDashboard(){
-
-    // Get current user
-    let user = localStorage.getItem("currentUser");
-
-    if(!user){
-        window.location.href = "index.html"; // redirect if not logged in
-        return;
-    }
-
-    document.getElementById("username").innerText = user;
-
-    // Get latest units
-    let units = localStorage.getItem("latestUnits") || 0;
-
-    let carbon = (units * 0.82).toFixed(2);
-    let score = Math.max(0, 100 - (units/5)).toFixed(0);
-
-    document.getElementById("summary").innerHTML = `
-        ⚡ Units Consumed: ${units} kWh <br>
-        🌍 Carbon Emission: ${carbon} kg <br>
-        🏆 Energy Score: ${score}/100
-    `;
-}
